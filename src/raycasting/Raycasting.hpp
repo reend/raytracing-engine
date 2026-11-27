@@ -1,0 +1,20 @@
+#pragma once
+
+#include "Player.hpp"
+#include "core/Framebuffer.hpp"
+#include "platform/Input.hpp"
+
+namespace raycasting
+{
+    class Raycasting
+    {
+    public:
+        void update(const Input& input, double deltaTime);
+        void render(Framebuffer& framebuffer) const;
+
+    private:
+        Player player_;
+
+        static constexpr double moveSpeed_ = 2.5;
+    };
+}

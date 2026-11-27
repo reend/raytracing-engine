@@ -11,9 +11,18 @@ find_package(SDL3 REQUIRED CONFIG)
 
 add_executable(${PROJECT_NAME}
     src/main.cpp
+
+    src/app/Application.cpp
+
     src/core/Framebuffer.cpp
+
+    src/platform/Window.cpp
+    src/platform/Input.cpp
+    src/platform/Timer.cpp
+
     src/raycasting/Map.cpp
     src/raycasting/Player.cpp
+    src/raycasting/Raycasting.cpp
 )
 
 target_include_directories(${PROJECT_NAME} PRIVATE src)
