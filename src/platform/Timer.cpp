@@ -2,6 +2,10 @@
 
 #include <SDL3/SDL.h>
 
+
+constexpr double nanosecondsPerSecond = 1'000'000'000.0;
+
+
 Timer::Timer()
     : lastTime_(SDL_GetTicksNS())
 {
@@ -13,7 +17,7 @@ double Timer::tick()
 
     const double deltaTime =
         static_cast<double>(currentTime - lastTime_)
-        / 1'000'000'000.0;
+        / nanosecondsPerSecond;
 
     lastTime_ = currentTime;
 
