@@ -23,6 +23,7 @@ add_executable(${PROJECT_NAME}
     src/raycasting/Map.cpp
     src/raycasting/Player.cpp
     src/raycasting/Raycasting.cpp
+    src/raycasting/Ray.cpp
 )
 
 target_include_directories(${PROJECT_NAME} PRIVATE src)

@@ -1,6 +1,7 @@
 #include "Raycasting.hpp"
 #include "Map.hpp"
 #include "core/Color.hpp"
+#include "Ray.hpp"
 
 namespace raycasting
 {
@@ -35,6 +36,20 @@ namespace raycasting
         framebuffer.clear(packColor(10, 10, 10));
 
         drawMap(framebuffer);
+
+        const RayHit hit = castRay(
+            player_.position,
+            player_.direction
+        );
+
+        framebuffer.drawLine(
+            static_cast<int>(player_.position.x * tileSize),
+            static_cast<int>(player_.position.y * tileSize),
+            static_cast<int>(hit.position.x * tileSize),
+            static_cast<int>(hit.position.y * tileSize),
+            packColor(255, 255, 0)
+        );
+
         drawPlayer(framebuffer, player_);
     }
 }
