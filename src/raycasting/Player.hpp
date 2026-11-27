@@ -1,13 +1,14 @@
 #pragma once
 
 #include "core/Framebuffer.hpp"
+#include "core/Vec2.hpp"
 
 namespace raycasting
 {
     struct Player
     {
-        double x = 2.5;
-        double y = 3.5;
+        Vec2 position{2.5, 3.5};
+        Vec2 direction{1.0, 0.0};
     };
 
     void drawPlayer(

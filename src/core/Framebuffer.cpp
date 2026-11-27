@@ -1,6 +1,7 @@
 #include "Framebuffer.hpp"
 
 #include <algorithm>
+#include <cmath>
 
 Framebuffer::Framebuffer(int width, int height)
     : width_(width),
@@ -41,6 +42,46 @@ void Framebuffer::drawRect(
         {
             putPixel(x + dx, y + dy, color);
         }
+    }
+}
+
+void Framebuffer::drawLine(
+    int x0,
+    int y0,
+    int x1,
+    int y1,
+    std::uint32_t color)
+{
+    const int dx = x1 - x0;
+    const int dy = y1 - y0;
+
+    const int steps = std::max(
+        std::abs(dx),
+        std::abs(dy)
+    );
+
+    if (steps == 0)
+    {
+        putPixel(x0, y0, color);
+        return;
+    }
+
+    const double xStep = static_cast<double>(dx) / steps;
+    const double yStep = static_cast<double>(dy) / steps;
+
+    double x = x0;
+    double y = y0;
+
+    for (int i = 0; i <= steps; ++i)
+    {
+        putPixel(
+            static_cast<int>(std::round(x)),
+            static_cast<int>(std::round(y)),
+            color
+        );
+
+        x += xStep;
+        y += yStep;
     }
 }
 
