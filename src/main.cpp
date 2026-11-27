@@ -5,6 +5,7 @@
 #include <cstdint>
 #include <vector>
 #include <algorithm>
+#include <array>
 
 constexpr int width = 800;
 constexpr int height = 600;
@@ -72,6 +73,60 @@ void drawRect(
     }
 }
 
+constexpr int mapWidth = 10;
+constexpr int mapHeight = 8;
+
+constexpr std::array<int, mapWidth * mapHeight> worldMap = {
+    1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+    1, 0, 0, 0, 0, 0, 0, 0, 0, 1,
+    1, 0, 1, 1, 0, 0, 0, 0, 0, 1,
+    1, 0, 0, 0, 0, 0, 1, 0, 0, 1,
+    1, 0, 0, 0, 0, 0, 1, 0, 0, 1,
+    1, 0, 0, 1, 0, 0, 0, 0, 0, 1,
+    1, 0, 0, 0, 0, 0, 0, 0, 0, 1,
+    1, 1, 1, 1, 1, 1, 1, 1, 1, 1
+};
+
+int getMapCell(int x, int y)
+{
+    if (x < 0 || x >= mapWidth ||
+        y < 0 || y >= mapHeight)
+    {
+        return 1;
+    }
+
+    return worldMap[y * mapWidth + x];
+}
+
+void drawMap(
+    std::vector<std::uint32_t>& framebuffer,
+    int width,
+    int height)
+{
+    constexpr int tileSize = 64;
+
+    for (int y = 0; y < mapHeight; ++y)
+    {
+        for (int x = 0; x < mapWidth; ++x)
+        {
+            const auto color = getMapCell(x, y) == 1
+                ? packColor(120, 120, 120)
+                : packColor(30, 30, 30);
+
+            drawRect(
+                framebuffer,
+                width,
+                height,
+                x * tileSize,
+                y * tileSize,
+                tileSize - 1,
+                tileSize - 1,
+                color
+            );
+        }
+    }
+}
+
 int main()
 {
     if (!SDL_Init(SDL_INIT_VIDEO))
@@ -128,25 +183,9 @@ int main()
 
     std::vector<std::uint32_t> framebuffer(width * height);
 
-    clear(framebuffer, packColor(20, 20, 20));
+    clear(framebuffer, packColor(10, 10, 10));
 
-    drawRect(
-        framebuffer, width, height,
-        100, 100, 200, 150,
-        packColor(255, 0, 0)
-    );
-
-    drawRect(
-        framebuffer, width, height,
-        350, 200, 200, 150,
-        packColor(0, 255, 0)
-    );
-
-    drawRect(
-        framebuffer, width, height,
-        600, 400, 150, 150,
-        packColor(0, 0, 255)
-    );
+    drawMap(framebuffer, width, height);
 
     bool running = true;
 
