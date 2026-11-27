@@ -11,6 +11,8 @@ namespace raycasting
         Vec2 direction{1.0, 0.0};
     };
 
+    void movePlayer(Player& player, double distance);
+
     void drawPlayer(
         Framebuffer& framebuffer,
         const Player& player

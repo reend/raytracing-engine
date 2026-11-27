@@ -5,6 +5,12 @@
 
 namespace raycasting
 {
+    void movePlayer(Player& player, double distance)
+    {
+        player.position.x += player.direction.x * distance;
+        player.position.y += player.direction.y * distance;
+    }
+
     void drawPlayer(
         Framebuffer& framebuffer,
         const Player& player)

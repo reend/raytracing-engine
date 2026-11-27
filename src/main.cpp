@@ -1,11 +1,10 @@
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_main.h>
-
 #include <iostream>
+#include <cstdint>
 
 #include "core/Color.hpp"
 #include "core/Framebuffer.hpp"
-
 #include "raycasting/Map.hpp"
 #include "raycasting/Player.hpp"
 
@@ -70,16 +69,37 @@ int main()
 
     raycasting::Player player;
 
+    constexpr double moveSpeed = 2.5;
+    std::uint64_t lastTime = SDL_GetTicksNS();
+
     bool running = true;
 
     while (running)
     {
+        const std::uint64_t currentTime = SDL_GetTicksNS();
+        const double deltaTime =
+            static_cast<double>(currentTime - lastTime) / 1'000'000'000.0;
+        lastTime = currentTime;
+
         SDL_Event event;
 
         while (SDL_PollEvent(&event))
         {
             if (event.type == SDL_EVENT_QUIT)
                 running = false;
+        }
+
+        const bool* keyboard = SDL_GetKeyboardState(nullptr);
+        const double moveDistance = moveSpeed * deltaTime;
+
+        if (keyboard[SDL_SCANCODE_W])
+        {
+            raycasting::movePlayer(player, moveDistance);
+        }
+
+        if (keyboard[SDL_SCANCODE_S])
+        {
+            raycasting::movePlayer(player, -moveDistance);
         }
 
         framebuffer.clear(packColor(10, 10, 10));
