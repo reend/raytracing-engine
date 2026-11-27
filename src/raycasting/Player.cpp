@@ -1,7 +1,8 @@
 #include "Player.hpp"
 #include "Map.hpp"
-
 #include "core/Color.hpp"
+
+#include <cmath>
 
 namespace raycasting
 {
@@ -9,6 +10,20 @@ namespace raycasting
     {
         player.position.x += player.direction.x * distance;
         player.position.y += player.direction.y * distance;
+    }
+
+    void rotatePlayer(Player& player, double angle)
+    {
+        const double cosAngle = std::cos(angle);
+        const double sinAngle = std::sin(angle);
+
+        const Vec2 direction = player.direction;
+
+        player.direction.x =
+            direction.x * cosAngle - direction.y * sinAngle;
+
+        player.direction.y =
+            direction.x * sinAngle + direction.y * cosAngle;
     }
 
     void drawPlayer(

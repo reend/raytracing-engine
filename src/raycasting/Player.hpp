@@ -17,4 +17,6 @@ namespace raycasting
         Framebuffer& framebuffer,
         const Player& player
     );
+
+    void rotatePlayer(Player& player, double angle);
 }

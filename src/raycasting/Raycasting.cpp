@@ -4,12 +4,10 @@
 
 namespace raycasting
 {
-    void Raycasting::update(
-        const Input& input,
-        double deltaTime
-    )
+    void Raycasting::update(const Input& input, double deltaTime)
     {
         const double moveDistance = moveSpeed_ * deltaTime;
+        const double rotationAngle = rotationSpeed_ * deltaTime;
 
         if (input.isKeyDown(SDL_SCANCODE_W))
         {
@@ -19,6 +17,16 @@ namespace raycasting
         if (input.isKeyDown(SDL_SCANCODE_S))
         {
             movePlayer(player_, -moveDistance);
+        }
+
+        if (input.isKeyDown(SDL_SCANCODE_A))
+        {
+            rotatePlayer(player_, -rotationAngle);
+        }
+
+        if (input.isKeyDown(SDL_SCANCODE_D))
+        {
+            rotatePlayer(player_, rotationAngle);
         }
     }
 

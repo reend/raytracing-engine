@@ -16,5 +16,7 @@ namespace raycasting
         Player player_;
 
         static constexpr double moveSpeed_ = 2.5;
+        static constexpr double rotationSpeed_ = 2.0;
+        
     };
 }
