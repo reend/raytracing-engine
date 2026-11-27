@@ -9,6 +9,7 @@ namespace raycasting
     inline constexpr int tileSize = 64;
 
     int getMapCell(int x, int y);
+    bool isWall(double x, double y);
 
     void drawMap(Framebuffer& framebuffer);
 }

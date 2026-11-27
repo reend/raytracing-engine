@@ -8,8 +8,20 @@ namespace raycasting
 {
     void movePlayer(Player& player, double distance)
     {
-        player.position.x += player.direction.x * distance;
-        player.position.y += player.direction.y * distance;
+        const Vec2 newPosition{
+            player.position.x + player.direction.x * distance,
+            player.position.y + player.direction.y * distance
+        };
+
+        if (!isWall(newPosition.x, player.position.y))
+        {
+            player.position.x = newPosition.x;
+        }
+
+        if (!isWall(player.position.x, newPosition.y))
+        {
+            player.position.y = newPosition.y;
+        }
     }
 
     void rotatePlayer(Player& player, double angle)

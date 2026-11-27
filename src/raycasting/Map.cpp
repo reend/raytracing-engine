@@ -1,8 +1,8 @@
 #include "Map.hpp"
-
 #include "core/Color.hpp"
 
 #include <array>
+#include <cmath>
 
 namespace raycasting
 {
@@ -29,6 +29,14 @@ namespace raycasting
         }
 
         return worldMap[y * mapWidth + x];
+    }
+
+    bool isWall(double x, double y)
+    {
+        const int mapX = static_cast<int>(std::floor(x));
+        const int mapY = static_cast<int>(std::floor(y));
+
+        return getMapCell(mapX, mapY) != 0;
     }
 
     void drawMap(Framebuffer& framebuffer)
