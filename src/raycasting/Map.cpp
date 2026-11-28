@@ -39,7 +39,7 @@ namespace raycasting
         return getMapCell(mapX, mapY) != 0;
     }
 
-    void drawMap(Framebuffer& framebuffer, int scale)
+    void drawMap2D(Framebuffer& framebuffer, int scale)
     {
         for (int y = 0; y < mapHeight; ++y)
         {

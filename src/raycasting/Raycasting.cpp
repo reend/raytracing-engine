@@ -37,7 +37,7 @@ namespace raycasting
 
     void Raycasting::render2D(Framebuffer& framebuffer, int scale) const
     {
-        drawMap(framebuffer, scale);
+        drawMap2D(framebuffer, scale);
 
         const double fovRadians =
             fov_ * std::numbers::pi / 180.0;
