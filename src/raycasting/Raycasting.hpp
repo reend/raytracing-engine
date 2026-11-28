@@ -17,6 +17,8 @@ namespace raycasting
 
         static constexpr double moveSpeed_ = 2.5;
         static constexpr double rotationSpeed_ = 2.0;
-        
+
+        static constexpr double fov_ = 60.0;
+        static constexpr int rayCount_ = 120;
     };
 }

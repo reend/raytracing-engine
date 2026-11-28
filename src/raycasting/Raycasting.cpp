@@ -3,6 +3,9 @@
 #include "core/Color.hpp"
 #include "Ray.hpp"
 
+#include <cmath>
+#include <numbers>
+
 namespace raycasting
 {
     void Raycasting::update(const Input& input, double deltaTime)
@@ -37,18 +40,39 @@ namespace raycasting
 
         drawMap(framebuffer);
 
-        const RayHit hit = castRay(
-            player_.position,
-            player_.direction
+        const double fovRadians =
+            fov_ * std::numbers::pi / 180.0;
+
+        const double playerAngle = std::atan2(
+            player_.direction.y,
+            player_.direction.x
         );
 
-        framebuffer.drawLine(
-            static_cast<int>(player_.position.x * tileSize),
-            static_cast<int>(player_.position.y * tileSize),
-            static_cast<int>(hit.position.x * tileSize),
-            static_cast<int>(hit.position.y * tileSize),
-            packColor(255, 255, 0)
-        );
+        const double startAngle = playerAngle - fovRadians / 2.0;
+        const double angleStep = fovRadians / (rayCount_ - 1);
+
+        for (int i = 0; i < rayCount_; ++i)
+        {
+            const double rayAngle = startAngle + i * angleStep;
+
+            const Vec2 rayDirection{
+                std::cos(rayAngle),
+                std::sin(rayAngle)
+            };
+
+            const RayHit hit = castRay(
+                player_.position,
+                rayDirection
+            );
+
+            framebuffer.drawLine(
+                static_cast<int>(player_.position.x * tileSize),
+                static_cast<int>(player_.position.y * tileSize),
+                static_cast<int>(hit.position.x * tileSize),
+                static_cast<int>(hit.position.y * tileSize),
+                packColor(255, 255, 0)
+            );
+        }
 
         drawPlayer(framebuffer, player_);
     }
