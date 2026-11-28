@@ -86,8 +86,12 @@ namespace raycasting
 
         constexpr auto ceilingColor = packColor(50, 50, 50);
         constexpr auto floorColor = packColor(80, 80, 80);
-        constexpr auto wallColor = packColor(180, 180, 180);
+        constexpr auto wallColorX = packColor(180, 180, 180);
+        constexpr auto wallColorY = packColor(120, 120, 120);
+
         constexpr double minDistance = 0.001;
+        constexpr double shadingFactor = 0.15;
+        constexpr double minBrightness = 0.2;
 
         framebuffer.clear(ceilingColor);
 
@@ -145,6 +149,20 @@ namespace raycasting
                     static_cast<double>(height - 1),
                     halfHeight + wallHeight / 2.0
                 )
+            );
+
+            const auto baseColor = hit.side == WallSide::X
+            ? wallColorX
+            : wallColorY;
+
+            const double brightness = std::max(
+                1.0 / (1.0 + hit.distance * shadingFactor),
+                minBrightness
+            );
+
+            const auto wallColor = shadeColor(
+                baseColor,
+                brightness
             );
 
             framebuffer.drawLine(

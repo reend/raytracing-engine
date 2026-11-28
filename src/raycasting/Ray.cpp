@@ -38,6 +38,7 @@ namespace raycasting
                 : mapY + 1.0 - origin.y) * deltaDistY;
 
         double distance = 0.0;
+        WallSide side = WallSide::X;
 
         while (getMapCell(mapX, mapY) == 0)
         {
@@ -46,12 +47,14 @@ namespace raycasting
                 distance = sideDistX;
                 sideDistX += deltaDistX;
                 mapX += stepX;
+                side = WallSide::X;
             }
             else
             {
                 distance = sideDistY;
                 sideDistY += deltaDistY;
                 mapY += stepY;
+                side = WallSide::Y;
             }
         }
 
@@ -60,6 +63,6 @@ namespace raycasting
             origin.y + direction.y * distance
         };
 
-        return {position, distance};
+        return {position, distance, side};
     }
 }

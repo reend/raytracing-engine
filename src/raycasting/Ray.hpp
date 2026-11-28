@@ -4,10 +4,17 @@
 
 namespace raycasting
 {
+    enum class WallSide
+    {
+        X,
+        Y
+    };
+
     struct RayHit
     {
         Vec2 position;
         double distance;
+        WallSide side;
     };
 
     RayHit castRay(const Vec2& origin, const Vec2& direction);
