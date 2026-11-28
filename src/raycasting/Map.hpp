@@ -11,6 +11,8 @@ namespace raycasting
     int getMapCell(int x, int y);
     bool isWall(double x, double y);
 
+    std::uint32_t getWallColor(int wallType);
+
     void drawMap2D(
         Framebuffer& framebuffer,
         int scale = tileSize

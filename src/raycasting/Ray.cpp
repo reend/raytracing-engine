@@ -63,6 +63,6 @@ namespace raycasting
             origin.y + direction.y * distance
         };
 
-        return {position, distance, side};
+        return {position, distance, side, getMapCell(mapX, mapY)};
     }
 }
