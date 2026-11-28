@@ -35,11 +35,9 @@ namespace raycasting
         }
     }
 
-    void Raycasting::render2D(Framebuffer& framebuffer) const
+    void Raycasting::render2D(Framebuffer& framebuffer, int scale) const
     {
-        framebuffer.clear(packColor(10, 10, 10));
-
-        drawMap(framebuffer);
+        drawMap(framebuffer, scale);
 
         const double fovRadians =
             fov_ * std::numbers::pi / 180.0;
@@ -67,15 +65,15 @@ namespace raycasting
             );
 
             framebuffer.drawLine(
-                static_cast<int>(player_.position.x * tileSize),
-                static_cast<int>(player_.position.y * tileSize),
-                static_cast<int>(hit.position.x * tileSize),
-                static_cast<int>(hit.position.y * tileSize),
+                static_cast<int>(player_.position.x * scale),
+                static_cast<int>(player_.position.y * scale),
+                static_cast<int>(hit.position.x * scale),
+                static_cast<int>(hit.position.y * scale),
                 packColor(255, 255, 0)
             );
         }
 
-        drawPlayer(framebuffer, player_);
+        drawPlayer(framebuffer, player_, scale);
     }
 
     void Raycasting::render(Framebuffer& framebuffer) const
@@ -173,5 +171,7 @@ namespace raycasting
                 wallColor
             );
         }
+
+        render2D(framebuffer, minimapTileSize_);
     }
 }

@@ -39,21 +39,21 @@ namespace raycasting
         return getMapCell(mapX, mapY) != 0;
     }
 
-    void drawMap(Framebuffer& framebuffer)
+    void drawMap(Framebuffer& framebuffer, int scale)
     {
         for (int y = 0; y < mapHeight; ++y)
         {
             for (int x = 0; x < mapWidth; ++x)
             {
-                const auto color = getMapCell(x, y) == 1
+                const auto color = getMapCell(x, y) != 0
                     ? packColor(120, 120, 120)
                     : packColor(30, 30, 30);
 
                 framebuffer.drawRect(
-                    x * tileSize,
-                    y * tileSize,
-                    tileSize - 1,
-                    tileSize - 1,
+                    x * scale,
+                    y * scale,
+                    scale - 1,
+                    scale - 1,
                     color
                 );
             }

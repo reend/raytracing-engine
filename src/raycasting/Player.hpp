@@ -15,7 +15,8 @@ namespace raycasting
 
     void drawPlayer(
         Framebuffer& framebuffer,
-        const Player& player
+        const Player& player,
+        int scale
     );
 
     void rotatePlayer(Player& player, double angle);

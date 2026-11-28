@@ -10,7 +10,10 @@ namespace raycasting
     {
     public:
         void update(const Input& input, double deltaTime);
-        void render2D(Framebuffer& framebuffer) const;
+        void render2D(
+            Framebuffer& framebuffer,
+            int scale
+        ) const;
         void render(Framebuffer& framebuffer) const;
 
     private:
@@ -21,5 +24,7 @@ namespace raycasting
 
         static constexpr double fov_ = 60.0;
         static constexpr int rayCount2D_ = 120;
+
+        static constexpr int minimapTileSize_ = 16;
     };
 }

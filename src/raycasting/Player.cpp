@@ -40,16 +40,23 @@ namespace raycasting
 
     void drawPlayer(
         Framebuffer& framebuffer,
-        const Player& player)
+        const Player& player,
+        int scale
+    )
     {
-        constexpr int playerSize = 12;
+        constexpr double playerSizeFactor = 0.2;
+        constexpr double directionLength = 0.75;
+
+        const int playerSize = static_cast<int>(
+            scale * playerSizeFactor
+        );
 
         const int screenX = static_cast<int>(
-            player.position.x * tileSize
+            player.position.x * scale
         );
 
         const int screenY = static_cast<int>(
-            player.position.y * tileSize
+            player.position.y * scale
         );
 
         framebuffer.drawRect(
@@ -60,20 +67,13 @@ namespace raycasting
             packColor(255, 0, 0)
         );
 
-        constexpr double directionLength = 0.75;
-
         const Vec2 endPosition{
             player.position.x + player.direction.x * directionLength,
             player.position.y + player.direction.y * directionLength
         };
 
-        const int endX = static_cast<int>(
-            endPosition.x * tileSize
-        );
-
-        const int endY = static_cast<int>(
-            endPosition.y * tileSize
-        );
+        const int endX = static_cast<int>(endPosition.x * scale);
+        const int endY = static_cast<int>(endPosition.y * scale);
 
         framebuffer.drawLine(
             screenX,

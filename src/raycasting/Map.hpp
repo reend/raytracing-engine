@@ -11,5 +11,8 @@ namespace raycasting
     int getMapCell(int x, int y);
     bool isWall(double x, double y);
 
-    void drawMap(Framebuffer& framebuffer);
+    void drawMap(
+        Framebuffer& framebuffer,
+        int scale = tileSize
+    );
 }
