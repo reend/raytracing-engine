@@ -5,6 +5,7 @@
 
 #include <cmath>
 #include <numbers>
+#include <algorithm>
 
 namespace raycasting
 {
@@ -34,7 +35,7 @@ namespace raycasting
         }
     }
 
-    void Raycasting::render(Framebuffer& framebuffer) const
+    void Raycasting::render2D(Framebuffer& framebuffer) const
     {
         framebuffer.clear(packColor(10, 10, 10));
 
@@ -49,9 +50,9 @@ namespace raycasting
         );
 
         const double startAngle = playerAngle - fovRadians / 2.0;
-        const double angleStep = fovRadians / (rayCount_ - 1);
+        const double angleStep = fovRadians / (rayCount2D_ - 1);
 
-        for (int i = 0; i < rayCount_; ++i)
+        for (int i = 0; i < rayCount2D_; ++i)
         {
             const double rayAngle = startAngle + i * angleStep;
 
@@ -75,5 +76,84 @@ namespace raycasting
         }
 
         drawPlayer(framebuffer, player_);
+    }
+
+    void Raycasting::render(Framebuffer& framebuffer) const
+    {
+        const int width = framebuffer.width();
+        const int height = framebuffer.height();
+        const int halfHeight = height / 2;
+
+        constexpr auto ceilingColor = packColor(50, 50, 50);
+        constexpr auto floorColor = packColor(80, 80, 80);
+        constexpr auto wallColor = packColor(180, 180, 180);
+        constexpr double minDistance = 0.001;
+
+        framebuffer.clear(ceilingColor);
+
+        framebuffer.drawRect(
+            0,
+            halfHeight,
+            width,
+            height - halfHeight,
+            floorColor
+        );
+
+        const double fovRadians =
+            fov_ * std::numbers::pi / 180.0;
+
+        const double playerAngle = std::atan2(
+            player_.direction.y,
+            player_.direction.x
+        );
+
+        const double startAngle = playerAngle - fovRadians / 2.0;
+        const double angleStep = fovRadians / width;
+
+        const double projectionDistance =
+            (width / 2.0) / std::tan(fovRadians / 2.0);
+
+        for (int x = 0; x < width; ++x)
+        {
+            const double rayAngle =
+                startAngle + (x + 0.5) * angleStep;
+
+            const Vec2 rayDirection{
+                std::cos(rayAngle),
+                std::sin(rayAngle)
+            };
+
+            const RayHit hit = castRay(
+                player_.position,
+                rayDirection
+            );
+
+            const double correctedDistance = std::max(
+                hit.distance * std::cos(rayAngle - playerAngle),
+                minDistance
+            );
+
+            const double wallHeight =
+                projectionDistance / correctedDistance;
+
+            const int wallTop = static_cast<int>(
+                std::max(0.0, halfHeight - wallHeight / 2.0)
+            );
+
+            const int wallBottom = static_cast<int>(
+                std::min(
+                    static_cast<double>(height - 1),
+                    halfHeight + wallHeight / 2.0
+                )
+            );
+
+            framebuffer.drawLine(
+                x,
+                wallTop,
+                x,
+                wallBottom,
+                wallColor
+            );
+        }
     }
 }
