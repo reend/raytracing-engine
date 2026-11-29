@@ -89,6 +89,21 @@ void Window::present(const Framebuffer& framebuffer)
     );
 
     SDL_RenderClear(renderer_);
+
     SDL_RenderTexture(renderer_, texture_, nullptr, nullptr);
+
+    constexpr char text[] = "Press Tab to change";
+    constexpr float textY = 10.0f;
+
+    constexpr float textWidth =
+        (sizeof(text) - 1) * SDL_DEBUG_TEXT_FONT_CHARACTER_SIZE;
+
+    const float textX =
+        (framebuffer.width() - textWidth) / 2.0f;
+
+    SDL_SetRenderDrawColor(renderer_, 0, 0, 0, 255);
+
+    SDL_RenderDebugText(renderer_, textX, textY, text);
+
     SDL_RenderPresent(renderer_);
 }
