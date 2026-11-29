@@ -9,7 +9,6 @@ namespace raytracing
         const int height = framebuffer.height();
 
         constexpr auto backgroundColor = packColor(30, 30, 30);
-        constexpr auto sphereColor = packColor(200, 60, 60);
 
         framebuffer.clear(backgroundColor);
 
@@ -25,7 +24,28 @@ namespace raytracing
 
                 if (intersectSphere(ray, sphere_, distance))
                 {
-                    framebuffer.putPixel(x, y, sphereColor);
+                    const Vec3 point = ray.at(distance);
+
+                    const Vec3 normal = getSphereNormal(
+                        sphere_,
+                        point
+                    );
+
+                    constexpr double maxChannel = 255.0;
+
+                    const auto color = packColor(
+                        static_cast<std::uint8_t>(
+                            (normal.x + 1.0) / 2.0 * maxChannel
+                        ),
+                        static_cast<std::uint8_t>(
+                            (normal.y + 1.0) / 2.0 * maxChannel
+                        ),
+                        static_cast<std::uint8_t>(
+                            (normal.z + 1.0) / 2.0 * maxChannel
+                        )
+                    );
+
+                    framebuffer.putPixel(x, y, color);
                 }
             }
         }

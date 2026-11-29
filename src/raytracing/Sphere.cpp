@@ -43,4 +43,12 @@ namespace raytracing
 
         return false;
     }
+
+    Vec3 getSphereNormal(
+    const Sphere& sphere,
+    const Vec3& point
+    )
+    {
+        return normalize(point - sphere.center);
+    }
 }

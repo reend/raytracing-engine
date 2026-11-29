@@ -15,5 +15,10 @@ namespace raytracing
     const Ray& ray,
     const Sphere& sphere,
     double& distance
-);
+    );
+
+    Vec3 getSphereNormal(
+    const Sphere& sphere,
+    const Vec3& point
+    );
 }
