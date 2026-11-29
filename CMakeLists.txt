@@ -28,6 +28,7 @@ add_executable(${PROJECT_NAME}
     src/raytracing/Sphere.cpp
     src/raytracing/Camera.cpp
     src/raytracing/Raytracing.cpp
+    src/raytracing/Plane.cpp
 )
 
 target_include_directories(${PROJECT_NAME} PRIVATE src)

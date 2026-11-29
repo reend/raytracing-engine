@@ -33,3 +33,28 @@ inline std::uint32_t shadeColor(
         static_cast<std::uint8_t>(a)
     );
 }
+
+inline std::uint32_t mixColors(
+    std::uint32_t first,
+    std::uint32_t second,
+    double factor
+)
+{
+    constexpr std::uint32_t channelMask = 0xFF;
+
+    const auto mixChannel = [=](int shift)
+    {
+        const auto a = (first >> shift) & channelMask;
+        const auto b = (second >> shift) & channelMask;
+
+        return static_cast<std::uint8_t>(
+            a * (1.0 - factor) + b * factor
+        );
+    };
+
+    return packColor(
+        mixChannel(24),
+        mixChannel(16),
+        mixChannel(8)
+    );
+}

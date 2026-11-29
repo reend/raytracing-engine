@@ -66,3 +66,9 @@ constexpr double dot(const Vec3& a, const Vec3& b)
            a.y * b.y +
            a.z * b.z;
 }
+
+constexpr Vec3 reflect(const Vec3& direction, const Vec3& normal)
+{
+    return direction -
+           normal * (2.0 * dot(direction, normal));
+}

@@ -4,9 +4,11 @@
 #include "Sphere.hpp"
 #include "core/Framebuffer.hpp"
 #include "Light.hpp"
+#include "core/Color.hpp"
+#include "Plane.hpp"
 
 #include <array>
-#include "core/Color.hpp"
+
 
 namespace raytracing
 {
@@ -17,6 +19,15 @@ namespace raytracing
 
     private:
         Camera camera_;
+        
+        bool isInShadow(const Vec3& point, const Vec3& normal) const;
+
+        static constexpr int maxReflectionDepth_ = 1;
+
+        std::uint32_t traceRay(
+            const Ray& ray,
+            int depth
+        ) const;
 
         static constexpr std::array spheres_{
             Sphere{
@@ -39,6 +50,13 @@ namespace raytracing
         Light light_{
             {-3.0, 4.0, 0.0},
             1.0
+        };
+
+        Plane plane_{
+            {0.0, -1.2, 0.0},
+            {0.0, 1.0, 0.0},
+            packColor(150, 150, 150),
+            0.4
         };
     };
 }
