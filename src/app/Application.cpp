@@ -6,9 +6,7 @@
 
 #include "platform/Window.hpp"
 #include "platform/Input.hpp"
-#include "platform/Timer.hpp"
-
-#include "raycasting/Raycasting.hpp"
+#include "raytracing/Raytracing.hpp"
 
 int Application::run()
 {
@@ -17,9 +15,7 @@ int Application::run()
 
     Framebuffer framebuffer(width_, height_);
 
-    raycasting::Raycasting raycaster;
-
-    Timer timer;
+    raytracing::Raytracing raytracer;
 
     while (!input.shouldQuit())
     {
@@ -30,10 +26,7 @@ int Application::run()
             break;
         }
 
-        const double deltaTime = timer.tick();
-
-        raycaster.update(input, deltaTime);
-        raycaster.render(framebuffer);
+        raytracer.render(framebuffer);
 
         window.present(framebuffer);
 
