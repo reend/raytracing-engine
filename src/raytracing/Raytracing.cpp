@@ -1,5 +1,6 @@
 #include "Raytracing.hpp"
 #include "core/Color.hpp"
+#include <algorithm>
 
 namespace raytracing
 {
@@ -9,6 +10,8 @@ namespace raytracing
         const int height = framebuffer.height();
 
         constexpr auto backgroundColor = packColor(30, 30, 30);
+        constexpr auto sphereColor = packColor(200, 60, 60);
+        constexpr double ambient = 0.15;
 
         framebuffer.clear(backgroundColor);
 
@@ -31,18 +34,24 @@ namespace raytracing
                         point
                     );
 
-                    constexpr double maxChannel = 255.0;
+                    const Vec3 lightDirection = normalize(
+                        light_.position - point
+                    );
 
-                    const auto color = packColor(
-                        static_cast<std::uint8_t>(
-                            (normal.x + 1.0) / 2.0 * maxChannel
-                        ),
-                        static_cast<std::uint8_t>(
-                            (normal.y + 1.0) / 2.0 * maxChannel
-                        ),
-                        static_cast<std::uint8_t>(
-                            (normal.z + 1.0) / 2.0 * maxChannel
-                        )
+                    const double diffuse = std::max(
+                        0.0,
+                        dot(normal, lightDirection)
+                    );
+
+                    const double brightness = std::clamp(
+                        ambient + diffuse * light_.intensity,
+                        0.0,
+                        1.0
+                    );
+
+                    const auto color = shadeColor(
+                        sphereColor,
+                        brightness
                     );
 
                     framebuffer.putPixel(x, y, color);
