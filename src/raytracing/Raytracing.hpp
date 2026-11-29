@@ -5,6 +5,9 @@
 #include "core/Framebuffer.hpp"
 #include "Light.hpp"
 
+#include <array>
+#include "core/Color.hpp"
+
 namespace raytracing
 {
     class Raytracing
@@ -15,9 +18,22 @@ namespace raytracing
     private:
         Camera camera_;
 
-        Sphere sphere_{
-            {0.0, 0.0, 5.0},
-            1.0
+        static constexpr std::array spheres_{
+            Sphere{
+                {-1.0, 0.0, 5.0},
+                1.0,
+                packColor(200, 60, 60)
+            },
+            Sphere{
+                {1.0, 0.0, 6.0},
+                1.2,
+                packColor(60, 100, 200)
+            },
+            Sphere{
+                {0.0, 1.0, 8.0},
+                1.5,
+                packColor(60, 200, 100)
+            }
         };
 
         Light light_{

@@ -2,6 +2,7 @@
 
 #include "core/Vec3.hpp"
 #include "Ray.hpp"
+#include <cstdint>
 
 namespace raytracing
 {
@@ -9,6 +10,7 @@ namespace raytracing
     {
         Vec3 center;
         double radius;
+        std::uint32_t color;
     };
 
     bool intersectSphere(
